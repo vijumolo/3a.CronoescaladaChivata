@@ -1664,6 +1664,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Render Diploma details
         renderDiplomaPanel(runner);
+
+        // On mobile/tablet, show the display-panel as a modal overlay
+        if (window.innerWidth <= 1024) {
+            displayPanel.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
     }
 
     // 7. Render Diploma details on right panel
@@ -1690,8 +1696,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3>Corredor No Inició (DNS)</h3>
                     <p>El corredor <strong>${runner.name}</strong> con el dorsal <strong>${runner.bib}</strong> estaba registrado en la categoría <strong>${runner.category}</strong> pero no inició la competencia.</p>
                     <p style="font-size: 0.85rem; color: var(--text-muted);">Los corredores DNS no tienen diploma de participación disponible.</p>
+                    ${window.innerWidth <= 1024 ? '<button class="btn-primary" id="btn-close-dns" style="margin-top: 1rem; min-width: 100px;">Cerrar</button>' : ''}
                 </div>
             `;
+            
+            // Wire up close button for DNS card on mobile
+            const closeDnsBtn = document.getElementById('btn-close-dns');
+            if (closeDnsBtn) {
+                closeDnsBtn.addEventListener('click', closeModal);
+            }
             return;
         }
 
@@ -1701,13 +1714,23 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="diploma-display">
                 <div class="diploma-controls">
                     <h3 style="font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-primary);">Diploma Virtual Oficial</h3>
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">Dorsal: <strong>${runner.bib}</strong></span>
+                    <button class="btn-close-modal" id="btn-close-modal" title="Cerrar">&times;</button>
+                </div>
+                
+                <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; display: flex; justify-content: space-between;">
+                    <span>Corredor: <strong>${runner.name}</strong></span>
+                    <span>Dorsal: <strong>${runner.bib}</strong></span>
                 </div>
 
                 <!-- Embedded PDF Viewer -->
                 <div class="pdf-viewer-container">
                     <iframe src="${pdfLink}#toolbar=0&navpanes=0&scrollbar=0" class="diploma-pdf-embed" title="Diploma de ${runner.name}"></iframe>
                 </div>
+                
+                <!-- Mobile helpful tip -->
+                <p class="mobile-tip" style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin: -0.5rem 0 1.2rem 0;">
+                    <i class="fas fa-info-circle"></i> Consejo: Gira la pantalla horizontalmente o pulsa "Pantalla Completa" para ampliar el diploma.
+                </p>
 
                 <div class="diploma-actions">
                     <a href="${pdfLink}" target="_blank" class="btn-primary">
@@ -1719,5 +1742,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
+
+        // Wire up close modal button click
+        const closeBtn = document.getElementById('btn-close-modal');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
     }
+
+    // Modal Close Helper function
+    function closeModal() {
+        displayPanel.classList.remove('active');
+        document.body.style.overflow = ''; // Restore background scrolling
+    }
+
+    // Close modal when clicking the backdrop background overlay
+    displayPanel.addEventListener('click', (e) => {
+        if (e.target === displayPanel && window.innerWidth <= 1024) {
+            closeModal();
+        }
+    });
 });
