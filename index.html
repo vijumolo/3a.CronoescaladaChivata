@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados y Diplomas | III Cronoescalada Atlética Chivata 2026</title>
+    
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Visualiza los resultados oficiales de la III Cronoescalada Atlética Chivata 2026. Consulta tu tiempo oficial, estadísticas de carrera y descarga tu diploma virtual interactivo en 3D.">
+    <meta name="keywords" content="cronoescalada chivata 2026, resultados running, diploma virtual carrera, cronoescalada boyaca, atletismo colombia">
+    <meta name="author" content="Organización Cronoescalada Chivata">
+    
+    <!-- Open Graph (Redes Sociales) -->
+    <meta property="og:title" content="Resultados y Diplomas | III Cronoescalada Atlética Chivata 2026">
+    <meta property="og:description" content="Visualiza tu tiempo oficial y descarga tu diploma interactivo en 3D de la III Cronoescalada Chivata 2026.">
+    <meta property="og:type" content="website">
+    
+    <!-- FontAwesome Icons & Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header Section -->
+        <header>
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="logo-badge">CH</div>
+                    <div class="logo-title">
+                        <h1>III Cronoescalada Atlética</h1>
+                        <p>Chivata - Boyacá | Uphill Time Trial</p>
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 0.9rem; color: var(--text-secondary);">
+                    <div><strong>Fecha:</strong> 12 de Julio, 2026</div>
+                    <div><strong>Distancia:</strong> 1.8 KM</div>
+                </div>
+            </div>
+            
+            <!-- General Event Statistics Strip -->
+            <div class="stats-strip">
+                <div class="stat-card" id="stat-total-runners">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="total-runners-val">--</div>
+                        <div class="stat-label">Corredores</div>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-finishers">
+                    <div class="stat-icon"><i class="fas fa-flag-checkered"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="finishers-val">--</div>
+                        <div class="stat-label">Finalistas (%)</div>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-best-time">
+                    <div class="stat-icon"><i class="fas fa-stopwatch"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="best-time-val" style="color: var(--color-gold);">--</div>
+                        <div class="stat-label">Tiempo Récord</div>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-avg-time">
+                    <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="avg-time-val">--</div>
+                        <div class="stat-label">Tiempo Promedio</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Dashboard -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Table results and filters -->
+            <section class="results-panel">
+                <div class="panel-header">
+                    <h2>Resultados Oficiales</h2>
+                    <p>Filtra por categoría o realiza búsquedas por nombre, dorsal o procedencia.</p>
+                </div>
+                
+                <div class="controls-area">
+                    <!-- Prominent Category Filter Box -->
+                    <div class="filter-container">
+                        <div class="filter-title">
+                            <i class="fas fa-filter"></i> Filtrar por Categoría
+                        </div>
+                        <div class="filter-group" id="filter-group">
+                            <button class="filter-btn active">TODOS</button>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search-input" class="search-input" placeholder="Buscar por Nombre, Dorsal o Ciudad..." aria-label="Buscador de corredores">
+                    </div>
+                </div>
+                
+                <!-- Results Table Container -->
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 80px;">Pos</th>
+                                <th scope="col" style="width: 90px;">Dorsal</th>
+                                <th scope="col">Corredor</th>
+                                <th scope="col">Ciudad</th>
+                                <th scope="col" style="width: 120px;">Tiempo</th>
+                                <th scope="col" style="width: 70px; text-align: right;">Ver</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 3rem 0;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                                    <div>Cargando base de datos oficial...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Right Panel: Sticky interactive 3D diploma viewer -->
+            <section class="display-panel" id="display-panel">
+                <div class="no-selection-card">
+                    <div class="radar-animation">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Selecciona un corredor</h3>
+                    <p>Elige un corredor de la tabla de resultados para visualizar sus estadísticas de carrera e interactuar con su diploma virtual en 3D.</p>
+                </div>
+            </section>
+            
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="main-footer">
+            <p>&copy; 2026 III Cronoescalada Atlética Chivata. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+                Plataforma de resultados y diplomas virtuales optimizada para visualización móvil y escritorio. Desarrollado con tecnología de renderizado interactivo en tiempo real.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Main JavaScript App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
