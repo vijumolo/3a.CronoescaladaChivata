@@ -1603,25 +1603,36 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.className = 'selected';
             }
             
-            // Podium ranks highlights
+            // Podium ranks highlights based on active category
             let rankHtml = '';
             if (r.status === 'DNS') {
                 rankHtml = `<span class="status-badge status-dns">DNS</span>`;
             } else {
-                const rankNum = parseInt(r.rank, 10);
+                // If a category is selected (and it's not TODOS), show category rank. Otherwise show global rank.
+                const displayRank = (activeCategory === 'TODOS') ? r.rank : (r.category_rank || r.rank);
+                const rankNum = parseInt(displayRank, 10);
+                
                 if (rankNum === 1) {
-                    rankHtml = `<span class="rank-badge rank-podium-1">1</span>`;
+                    rankHtml = `<span class="rank-badge rank-podium-1">1°</span>`;
                 } else if (rankNum === 2) {
-                    rankHtml = `<span class="rank-badge rank-podium-2">2</span>`;
+                    rankHtml = `<span class="rank-badge rank-podium-2">2°</span>`;
                 } else if (rankNum === 3) {
-                    rankHtml = `<span class="rank-badge rank-podium-3">3</span>`;
+                    rankHtml = `<span class="rank-badge rank-podium-3">3°</span>`;
                 } else {
-                    rankHtml = `<span class="rank-badge">${r.rank}</span>`;
+                    rankHtml = `<span class="rank-badge">${displayRank}°</span>`;
                 }
             }
 
+            // Show overall rank as small subtitle if category rank is shown
+            const overallRankSub = (activeCategory !== 'TODOS' && r.status !== 'DNS') 
+                ? `<div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem;">Pos Gral: ${r.rank}°</div>` 
+                : '';
+
             tr.innerHTML = `
-                <td data-label="Puesto">${rankHtml}</td>
+                <td data-label="Puesto">
+                    ${rankHtml}
+                    ${overallRankSub}
+                </td>
                 <td data-label="Dorsal"><span class="bib-badge">${r.bib}</span></td>
                 <td data-label="Corredor">
                     <div class="runner-name">${r.name}</div>
